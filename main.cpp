@@ -1,35 +1,45 @@
+#include <iostream>
 
-#include<iostream>
-using namespace std;
-int main(){
-    int i,j,n;
-   n=9;
-   for(i=1;i<=n;i++){
-    for(j=1;j<=i;j++){
-        if(j>=n-i+1 && j<=n+i-1)
-        cout<<"^";
-        else cout<<" ";
+namespace {
+
+constexpr int kSize = 9;
+
+// One of the two humps of the top of the heart.
+void print_hump(int row)
+{
+    for (int j = 1; j <= row; ++j) {
+        std::cout << (j >= kSize - row + 1 ? '^' : ' ');
+    }
+}
+
+void print_top_row(int row)
+{
+    print_hump(row);
+    print_hump(row);
+    std::cout << '\n';
+}
+
+void print_bottom_row(int row)
+{
+    for (int j = 1; j <= kSize + row; ++j) {
+        std::cout << (j >= kSize + 1 - row && j <= kSize + row - 1 ? '^' : ' ');
+    }
+    std::cout << '\n';
+}
+
+}  // namespace
+
+int main()
+{
+    for (int i = 1; i <= kSize; ++i) {
+        print_top_row(i);
     }
 
-    
-    for(j=1;j<=i;j++){
-        if(j>=n-i+1 && j<=n+i-1)
-        cout<<"^";
-        else cout<<" ";
+    std::cout << "****Prashamsa****\n";
+
+    for (int i = kSize; i >= 1; --i) {
+        print_bottom_row(i);
     }
-    cout<<endl;
-    }
-    cout<<"****Prashamsa****"<<endl;;
-n=9;
-    for(i=n;i>=1;i--){
-        for(j=1;j<=n+i;j++){
-            if(j>=n+1-i && j<=n+i-1){
-                cout<<"^";}
-                else cout <<" ";
-            
-            
-        }
-        cout<<endl;
-    }
-    }
-   
+
+    return 0;
+}
